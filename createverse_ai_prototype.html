@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#0b0813">
+<title>CREATEVERSE AI — Prototype</title>
+<style>
+:root{--bg:#0b0813;--panel:#171122;--panel2:#211832;--line:#34264a;--purple:#9560ed;--lav:#d3baff;--muted:#a99dbb;--white:#f8f5ff}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 80% 0%,#281640 0,transparent 38%),var(--bg);color:var(--white);font:15px/1.5 system-ui,-apple-system,Segoe UI,sans-serif}
+.wrap{max-width:760px;margin:auto;padding:22px 16px 50px}.top{display:flex;align-items:center;justify-content:space-between;margin-bottom:38px}.brand{font-weight:850;letter-spacing:.4px;font-size:19px}.brand span{color:var(--lav)}.beta{font-size:11px;color:#d7c4ff;border:1px solid #62468a;padding:4px 9px;border-radius:99px}
+.hero{text-align:center;margin-bottom:25px}.orb{width:54px;height:54px;border-radius:18px;margin:0 auto 14px;display:grid;place-items:center;background:linear-gradient(145deg,#a879ff,#5930a0);box-shadow:0 8px 35px #7545c855;font-size:26px}.hero h1{font-size:clamp(27px,7vw,42px);line-height:1.1;margin:0 0 10px}.hero h1 em{font-style:normal;color:var(--lav)}.hero p{color:var(--muted);margin:0}
+.card{background:linear-gradient(160deg,#1b1428,#120e1b);border:1px solid var(--line);border-radius:20px;padding:19px;box-shadow:0 18px 50px #0005}.card h2{font-size:18px;margin:0 0 4px}.sub{color:var(--muted);font-size:13px;margin:0 0 19px}
+label{display:block;font-size:13px;font-weight:650;margin:15px 0 7px}input,select,textarea{width:100%;background:#100c18;border:1px solid #3a2b50;border-radius:11px;color:var(--white);padding:13px;font:inherit;outline:none}input:focus,select:focus,textarea:focus{border-color:var(--purple);box-shadow:0 0 0 3px #9560ed22}textarea{min-height:86px;resize:vertical}select{appearance:auto}.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}.btn{border:0;border-radius:12px;padding:14px 16px;font-weight:750;font-size:15px;cursor:pointer}.primary{width:100%;margin-top:19px;color:white;background:linear-gradient(100deg,#7843cb,#a16af5);box-shadow:0 8px 24px #8950d444}.secondary{background:#2a2039;color:#e8dcff;border:1px solid #4a3764}.result{display:none;margin-top:17px}.result.show{display:block}.resulthead{display:flex;justify-content:space-between;align-items:center;gap:10px}.pill{font-size:11px;color:#d8c5ff;background:#34234b;padding:5px 9px;border-radius:99px}.script{white-space:pre-wrap;color:#e8e0f2;background:#100c18;border:1px solid #34264a;border-radius:12px;padding:14px;margin:13px 0;font-size:14px}.hint{color:var(--muted);font-size:12px;margin-top:12px}.tools{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:17px}.tool{border:1px solid var(--line);background:#151020;border-radius:13px;padding:12px 8px;text-align:center;color:#d9cafa;font-size:12px}.tool b{display:block;color:white;font-size:13px;margin-top:4px}.footer{text-align:center;color:#756a83;font-size:11px;margin-top:26px}
+@media(max-width:430px){.grid{grid-template-columns:1fr}.card{padding:15px}.tools{grid-template-columns:1fr 1fr 1fr}.top{margin-bottom:29px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top"><div class="brand">✦ CREATEVERSE <span>AI</span></div><div class="beta">PROTOTYPE v1</div></header>
+  <section class="hero"><div class="orb">✦</div><h1>Your ideas.<br><em>AI-powered.</em></h1><p>Make your next video easier to create.</p></section>
+  <main class="card">
+    <h2>AI Script Studio</h2><p class="sub">Turn a topic into a ready-to-edit video script.</p>
+    <label for="topic">What is your video about?</label>
+    <textarea id="topic" placeholder="Example: I survived 24 hours in a haunted house..."></textarea>
+    <div class="grid">
+      <div><label for="format">Video format</label><select id="format"><option>YouTube Shorts</option><option>Instagram Reels</option><option>YouTube long video</option><option>Other video</option></select></div>
+      <div><label for="language">Language</label><select id="language"><option>Hindi</option><option>Hinglish</option><option>English</option><option>Urdu</option><option>Other regional language</option></select></div>
+      <div><label for="style">Content style</label><select id="style"><option>Comedy & entertainment</option><option>Gaming</option><option>Educational</option><option>Storytelling</option><option>Vlog</option><option>Review</option><option>Other</option></select></div>
+      <div><label for="duration">Video duration</label><select id="duration"><option>30 seconds</option><option>60 seconds</option><option>3 minutes</option><option>5 minutes</option><option>10 minutes</option><option>Custom</option></select></div>
+    </div>
+    <button class="btn primary" id="generate">✦ Generate sample script</button>
+    <section class="result" id="result">
+      <div class="resulthead"><h2>Your script draft</h2><span class="pill">DEMO OUTPUT</span></div>
+      <div class="script" id="script"></div>
+      <button class="btn secondary" id="copy">Copy script</button>
+      <p class="hint">This is a prototype using a sample template. It is not connected to a live AI model yet.</p>
+    </section>
+  </main>
+  <section class="tools">
+    <div class="tool">▤<b>Script Studio</b></div><div class="tool">✧<b>Idea Generator</b></div><div class="tool">Aa<b>Title Maker</b></div>
+  </section>
+  <p class="footer">CREATEVERSE AI · Your creative workspace · Prototype only</p>
+</div>
+<script>
+const $=id=>document.getElementById(id);
+$("generate").addEventListener("click",()=>{
+ const topic=$("topic").value.trim();
+ if(!topic){$("topic").focus();alert("Please enter a video topic first.");return;}
+ const lang=$("language").value, format=$("format").value, style=$("style").value, duration=$("duration").value;
+ const script=`VIDEO TOPIC: ${topic}\nFORMAT: ${format}\nLANGUAGE: ${lang}\nSTYLE: ${style}\nDURATION: ${duration}\n\nHOOK\n${lang==="English"?"You won't believe what happens when we try this!":"Bhai, aaj jo hone wala hai, woh bilkul unexpected hai!"}\n\nINTRO\nWelcome back! Aaj ka video hai: ${topic}. Chalo dekhte hain kya hota hai.\n\nMAIN SCRIPT\nSab kuch plan ke mutabik shuru hua, lekin phir ek unexpected twist aa gaya. Ab humein smartly next step lena hoga. Video ko end tak dekhna, kyunki sabse interesting part abhi baaki hai!\n\nENDING\nAapko video kaisa laga? Apna idea comments mein share karo, aur next video ke liye follow/subscribe karna!\n\nNOTE: This is placeholder demo text. Connect an eligible AI service to generate original scripts.`;
+ $("script").textContent=script;$("result").classList.add("show");$("result").scrollIntoView({behavior:"smooth",block:"start"});
+});
+$("copy").addEventListener("click",async()=>{try{await navigator.clipboard.writeText($("script").textContent);$("copy").textContent="Copied!";setTimeout(()=>$("copy").textContent="Copy script",1600)}catch(e){alert("Select and copy the script text manually.");}});
+</script>
+</body></html>
